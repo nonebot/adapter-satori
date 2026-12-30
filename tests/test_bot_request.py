@@ -5,10 +5,10 @@ from nonebug import App
 from nonebot.drivers import Request, Response
 
 import nonebot
+from nonebot.adapters.satori.bot import Upload
 from nonebot.adapters.satori import Bot, Adapter
 from nonebot.adapters.satori.config import ClientInfo
 from nonebot.adapters.satori.models import User, Login, LoginStatus
-from nonebot.adapters.satori.bot import Upload
 
 
 class DummySession:
