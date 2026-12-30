@@ -253,7 +253,8 @@ class Bot(BaseBot):
 
     async def _request(self, request: Request) -> Any:
         request.headers.update(self.get_authorization_header())
-        request.json = {k: v for k, v in request.json.items() if v is not None} if request.json else None
+        if request.json is not None:
+            request.json = {k: v for k, v in request.json.items() if v is not None}
         request.timeout = self.info.timeout
         try:
             response = await self.sess.request(request)
@@ -725,6 +726,7 @@ class Bot(BaseBot):
         request = Request(
             "POST",
             self.info.api_base / "login.get",
+            json={},
         )
         return type_validate_python(Login, await self._request(request))
 
@@ -789,6 +791,7 @@ class Bot(BaseBot):
         request = Request(
             "POST",
             self.info.api_base / "meta",
+            json={},
         )
         return type_validate_python(Meta, await self._request(request))
 
