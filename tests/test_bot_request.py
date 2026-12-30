@@ -5,9 +5,9 @@ from nonebug import App
 from nonebot.drivers import Request, Response
 
 import nonebot
-from nonebot.adapters.satori.bot import Upload
 from nonebot.adapters.satori import Bot, Adapter
 from nonebot.adapters.satori.config import ClientInfo
+from nonebot.adapters.satori.bot import Upload as SatoriUpload
 from nonebot.adapters.satori.models import User, Login, LoginStatus
 
 
@@ -95,7 +95,7 @@ async def test_upload_create_keeps_json_none(app: App):
     session = DummySession({"file": "upload://1"})
     bot = _make_bot(adapter, session)
 
-    result = await bot.upload_create(file=Upload(b"abc", "image/png", "a.png"))
+    result = await bot.upload_create(file=SatoriUpload(b"abc", "image/png", "a.png"))
 
     assert result == {"file": "upload://1"}
     assert len(session.requests) == 1
